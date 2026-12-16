@@ -1,6 +1,6 @@
 # carla-ad-gym-rl
 
-**一个轻量级、对新手友好的基于 CARLA 仿真器的 OpenAI Gym 强化学习环境**
+该项目是一个**轻量级、对新手友好的**基于 CARLA 仿真器的 **OpenAI Gym 强化学习环境**。
 
 <table>
   <tr>
@@ -38,7 +38,7 @@
 
 ## 项目简介
 
-carla-ad-gym-rl 为 [CARLA](https://carla.org/) 自动驾驶仿真器提供了一个轻量且易用的 Gym 兼容接口，专为强化学习（RL）应用设计。它集成了 LiDAR 扫描、自车状态、周围车辆信息和航路点等核心观测组件，支持安全强化学习（Safe RL）的奖励与代价信号、航路点可视化，以及可自定义的交通设置、车辆数量和传感器范围等参数。本项目旨在帮助研究者和初学者高效训练和评估 RL 智能体，无需繁琐的工程搭建。
+该项目集成了 LiDAR 扫描、自车状态、周围车辆信息和航路点等核心观测组件，支持安全强化学习（Safe RL）的奖励与代价信号、航路点可视化，以及可自定义的交通设置、车辆数量和传感器范围等参数。本项目旨在帮助研究者和初学者高效训练和评估 RL 智能体，无需繁琐的工程搭建。
 
 <div align="center">
 
@@ -88,22 +88,9 @@ cd carla-ad-gym-rl
 pip install -r requirements.txt
 ```
 
-<details>
-<summary>📋 依赖详情</summary>
 
-| 包名 | 版本 | 说明 |
-|------|------|------|
-| `gym` | ≤ 0.26.2 | 经典 Gym API（非 Gymnasium） |
-| `numpy` | 1.24.4 | |
-| `pandas` | 2.0.3 | |
-| `torch` | 1.13.0+cu116 | CUDA 11.6 版本 |
-| `torchaudio` | 0.13.0+cu116 | |
-| `torchvision` | 0.14.0+cu116 | |
-| `tqdm` | 4.64.1 | |
-| `matplotlib` | 3.7.2 | |
-| `carla` | ≥ 0.9.13 | CARLA Python API |
 
-</details>
+
 
 ### 第三步：以本地包方式安装
 
