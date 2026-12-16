@@ -118,7 +118,7 @@
 <div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
 <div class="section" itemprop="articleBody">
 <div><h1 id="carla-ad-gym-rl">carla-ad-gym-rl</h1>
-<p><strong>一个轻量级、对新手友好的基于 CARLA 仿真器的 OpenAI Gym 强化学习环境</strong></p>
+<p>该项目是一个<strong>轻量级、对新手友好的</strong>基于 CARLA 仿真器的 <strong>OpenAI Gym 强化学习环境</strong>。</p>
 <table>
 <tr>
 <td><a href="https://www.python.org/"><img alt="Python" src="https://img.shields.io/badge/Python-3.8%2B-blue.svg" width="100%"/></a></td>
@@ -149,7 +149,7 @@
 </ul>
 <hr/>
 <h2 id="_2">项目简介</h2>
-<p>carla-ad-gym-rl 为 <a href="https://carla.org/">CARLA</a> 自动驾驶仿真器提供了一个轻量且易用的 Gym 兼容接口，专为强化学习（RL）应用设计。它集成了 LiDAR 扫描、自车状态、周围车辆信息和航路点等核心观测组件，支持安全强化学习（Safe RL）的奖励与代价信号、航路点可视化，以及可自定义的交通设置、车辆数量和传感器范围等参数。本项目旨在帮助研究者和初学者高效训练和评估 RL 智能体，无需繁琐的工程搭建。</p>
+<p>该项目集成了 LiDAR 扫描、自车状态、周围车辆信息和航路点等核心观测组件，支持安全强化学习（Safe RL）的奖励与代价信号、航路点可视化，以及可自定义的交通设置、车辆数量和传感器范围等参数。本项目旨在帮助研究者和初学者高效训练和评估 RL 智能体，无需繁琐的工程搭建。</p>
 <div align="center">
 <table>
 <tr>
@@ -186,22 +186,6 @@
 <h3 id="_7">第二步：安装依赖</h3>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
 </code></pre></div>
-<details>
-<summary>📋 依赖详情</summary>
-
-| 包名 | 版本 | 说明 |
-|------|------|------|
-| `gym` | ≤ 0.26.2 | 经典 Gym API（非 Gymnasium） |
-| `numpy` | 1.24.4 | |
-| `pandas` | 2.0.3 | |
-| `torch` | 1.13.0+cu116 | CUDA 11.6 版本 |
-| `torchaudio` | 0.13.0+cu116 | |
-| `torchvision` | 0.14.0+cu116 | |
-| `tqdm` | 4.64.1 | |
-| `matplotlib` | 3.7.2 | |
-| `carla` | ≥ 0.9.13 | CARLA Python API |
-
-</details>
 <h3 id="_8">第三步：以本地包方式安装</h3>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 </code></pre></div>

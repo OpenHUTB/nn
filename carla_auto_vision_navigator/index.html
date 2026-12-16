@@ -345,20 +345,21 @@ probs = torch.softmax<script type="math/tex">logits, dim=1</script>  # 归一化
          `# PID控制核心代码
     def control_vehicle<script type="math/tex">self, vehicle, action</script>:
     # 1. 获取车辆当前状态：计算当前车速（单位：km/h）
-    current_velocity = vehicle.get_velocity<script type="math/tex">\)
-    current\_speed\_kmh = 3\.6 \* np\.linalg\.norm\(<script type="math/tex; mode=display">current\_velocity\.x, current\_velocity\.y, current\_velocity\.z</script>
+    current_velocity = vehicle.get_velocity()
+    current_speed_kmh = 3.6 * np.linalg.norm<script type="math/tex">
+<script type="math/tex; mode=display">current\_velocity\.x, current\_velocity\.y, current\_velocity\.z</script>
 </p>
 <p># 2. PID计算：根据目标车速和当前车速，计算油门、刹车控制量
 speed_output = self.compute<script type="math/tex">action<script type="math/tex; mode=display">\&\#34;speed\&\#34;</script>, current\_speed\_kmh
 </p>
 <p># 3. 构造车辆控制指令，确保控制量在合理范围（0-1）
-control = carla.VehicleControl<script type="math/tex">\)
-\# 油门控制：当speed\_output为正时，控制油门，否则油门为0
-control\.throttle = max\(min\(speed\_output / 100, 1\.0</script>, 0.0) if speed_output \&gt; 0 else 0.0
+control = carla.VehicleControl()
+# 油门控制：当speed_output为正时，控制油门，否则油门为0
+control.throttle = max<script type="math/tex">min<script type="math/tex">speed\_output / 100, 1\.0</script>, 0\.0 if speed_output \&gt; 0 else 0.0
 # 刹车控制：当speed_output为负时，控制刹车，否则使用决策中的刹车值
-control.brake = max<script type="math/tex">min\(\-speed\_output / 100, 1\.0</script>, 0.0) if speed_output \&lt; 0 else action<script type="math/tex; mode=display">\&\#34;brake\&\#34;</script>
+control.brake = max<script type="math/tex">min<script type="math/tex">\-speed\_output / 100, 1\.0</script>, 0\.0 if speed_output \&lt; 0 else action<script type="math/tex; mode=display">\&\#34;brake\&\#34;</script>
 # 转向控制：直接使用决策中的转向值，范围（-1.0到1.0）
-control.steer = max<script type="math/tex">min\(action<script type="math/tex; mode=display">\&\#34;steer\&\#34;</script>, 1\.0, -1.0)
+control.steer = max<script type="math/tex">min<script type="math/tex">action<script type="math/tex; mode=display">\&\#34;steer\&\#34;</script>, 1\.0, \-1\.0
 # 紧急停车时拉起手刹，确保车辆快速刹停
 control.hand_brake = True if action<script type="math/tex; mode=display">\&\#34;speed\&\#34;</script> == 0 else False</p>
 <p># 4. 执行控制指令，控制车辆行驶
